@@ -4,6 +4,64 @@ What changed in each version of the Oroboro Modular SDK.
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-04
+
+- `oromod check` and `oromod render` read a Sampler's SFZ instrument (a
+  `.sfz` file in the samples folder, with its samples) and play each note's
+  samples for its key and velocity, as Oroboro Modular 1.17.0 does.
+- `oromod check` and `oromod render` take less time on big patches: they
+  have the engine's CPU savings made since Oroboro Modular 1.17.0. What
+  they render is the same.
+
+- `oromod check` and `oromod render` know Oroboro Modular 1.16.0's modules:
+  Studio Out and Studio In (a patch's sound into Oroboro Studio's device
+  rack and back, with a Send and a Return number; outside Studio a Studio
+  Out is an Out to one of the plugin's output pairs and a Studio In an In),
+  and Mod Out by the name it shows under, StudioModulatorOut. A knob a patch
+  stores no value for is played at its default as it's turned, as the
+  plugin plays it.
+
+- `oromod check` and `oromod render` know Oroboro Modular 1.15.0's modules:
+  Mod Out (it sends a patch's signals to Oroboro Studio; in `oromod` it
+  does nothing) and CC Out's MIDI 2 mode.
+
+- `oromod check` and `oromod render` know the modules Oroboro Modular has
+  added since November 6: the Phase modules (Phasor, Warp, Ratio, Split)
+  and the Phase inputs of the VCO, Wavetable, Sampler, Shape and Seq; LPG,
+  SallenKey, Chebyshev, Allpass, Recorder, Snap, Repeat, Chord, Meter and
+  AttenOne; the Keys' Chan, Press and Timbre jacks, Note Out's MIDI 1, MPE
+  and MIDI 2 modes, the Distortion's Diode and Rectify.
+- Patches keep what Oroboro Modular saves now: knobs locked from the patch
+  mutator (`locked`) and each variation's own amounts of the cables into
+  knobs (`amounts` in a variation).
+- `oromod check` and `oromod render` take Opus files (`.opus`, and an
+  `.ogg` holding Opus) in a Sampler's, Grains' or Convolver's bank and as a
+  Wavetable's table, as Oroboro Modular plays them now.
+
+- `oromod check` and `oromod render` no longer crash ("overflowed its
+  stack") on a patch with the Comb (`faust/Comb`): the engine of Oroboro
+  Modular 9166548 makes Faust modules on the heap, and oromod works on a
+  thread with room for big modules.
+- The legacy FltVoice renders at 44.1 and 48 kHz (`--rate`) as at 96 kHz:
+  with its Freq at about 90 and up it rang at the highest pitch.
+- `oromod check` and `oromod render` know Oroboro Modular's **Core**
+  modules (`core/…`): plain-number primitives (Add, Mul, Pow, Sin, Clip,
+  Compare, Z1, Phasor, Delay, Table, Latch …), played compiled as in the
+  plugin. Before, a patch with them failed the check and rendered without
+  them. A Core knob stored past its travel (a number typed in its menu, as
+  261.6256 for C4 in Hz) is a note in the check, not an error: the plugin
+  plays it as stored.
+- The Keys module's **Gain** and **Pan** jacks (a note's own gain and pan,
+  as a DAW draws them per note) check and render.
+- Renders take less time: the VCO, Wavetable, SVF, Ladder, Noise, LFO,
+  ADSR and Delay skip what nothing reads and keep maths that hasn't
+  changed, as in the plugin. The sound is the same.
+- **Projects of layers are `.orolayers` files**, as Oroboro Modular saves
+  them now. `oromod check` and `oromod render` still take your
+  `.oroproject` projects from before. Oroboro Studio's projects are
+  `.oroproject` files too (zips): given one, oromod says it's an Oroboro
+  Studio project and to open it there, instead of failing to read it.
+
 ## [0.1.9] - 2026-11-01
 
 - `oromod` reads, checks and renders patches with the engine of Oroboro

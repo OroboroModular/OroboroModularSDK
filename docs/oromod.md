@@ -30,12 +30,15 @@ exits with an error if anything is wrong:
 - **`.json`**: a patch (what the plugin would skip or misread: modules it
   hasn't got, cables to jacks that aren't there, knob values out of
   range …), or a composite module.
-- **`.oroproject`**: a project of layers (patch-format.md, "Projects"):
+- **`.orolayers`**: a project of layers (patch-format.md, "Projects"):
   each layer's patch and the master's, as a patch is checked; the layers'
   levels and MIDI channels; that the master hears the layers (an `oro/In`
   set to FX in its FX area); and every LayerIn's link, to a layer the
   project has and a LayerOut there sending as the name it hears, saying
-  whether it comes in the same block or a block late.
+  whether it comes in the same block or a block late. A project saved as
+  `.oroproject` (the plugin's 1.11.0 and before) is checked the same way.
+  Oroboro Studio's projects are `.oroproject` files too: oromod says so
+  and leaves them to Oroboro Studio.
 
 ## `oromod render PATCH -o OUT.wav [--notes 60,64] [--hold S] [--seconds S] [--rate HZ] [--channel N]`
 
