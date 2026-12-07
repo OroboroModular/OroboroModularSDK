@@ -4,6 +4,11 @@ What changed in each version of the Oroboro Modular SDK.
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-07
+
+- `oromod` for macOS: the release has a macOS archive, one program for Apple silicon and
+  Intel Macs, signed and notarized by Apple, beside the Windows and Linux ones.
+
 ## [0.1.10] - 2026-12-04
 
 - `oromod check` and `oromod render` read a Sampler's SFZ instrument (a
